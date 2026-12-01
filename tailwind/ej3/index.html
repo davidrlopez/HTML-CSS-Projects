@@ -6,27 +6,60 @@
     <meta name="description" content="" />
     <title>Tarjeta iCloud</title>
     <link rel="stylesheet" href="./output.css" />
+    <script>
+      // En el <head> para que no parpadee el tema claro al cargar: elección guardada o la del sistema.
+      const oscuro = localStorage.tema
+        ? localStorage.tema === "oscuro"
+        : matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.classList.toggle("dark", oscuro);
+    </script>
   </head>
-  <body class="bg-gray-100 min-h-screen px-4">
-    <article
-      class="bg-white rounded-xl shadow p-6 max-w-sm mx-auto mt-10 flex flex-col items-center gap-4 text-center md:flex-row md:text-left"
-    >
-      <img
-        src="img/bald_eagle.jpeg"
-        alt="Águila calva"
-        class="size-20 rounded-full object-cover shrink-0"
-      />
-      <div class="flex flex-col gap-1 w-full md:flex-1">
-        <h1 class="text-xl font-semibold text-gray-900">David Román López</h1>
-        <p class="text-sm text-gray-600">macOS 27.3 Safari</p>
-        <p>Estudiante de DAW en Murcia</p>
-        <button
-          type="button"
-          class="w-full mt-2 rounded-full bg-blue-600 px-5 py-2 font-semibold text-white transition-colors hover:bg-blue-700 md:w-auto md:self-end"
-        >
-          Contactar
-        </button>
-      </div>
-    </article>
+  <body class="bg-slate-100 dark:bg-slate-950 p-10 min-h-screen px-4">
+    <header class="max-w-sm mx-auto flex justify-end">
+      <label
+        class="relative inline-flex items-center gap-3 cursor-pointer text-sm font-medium text-slate-700 dark:text-slate-200"
+      >
+        Modo oscuro
+        <input id="tema" type="checkbox" role="switch" class="peer sr-only" />
+        <span
+          aria-hidden="true"
+          class="relative h-7 w-12 rounded-full bg-slate-500 transition-colors peer-checked:bg-blue-600 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-blue-500 after:absolute after:top-0.5 after:left-0.5 after:size-6 after:rounded-full after:bg-white after:shadow after:transition-transform peer-checked:after:translate-x-5 motion-reduce:transition-none motion-reduce:after:transition-none"
+        ></span>
+      </label>
+    </header>
+    <main>
+      <article
+        class="bg-white border border-b-4 border-b-acento rounded-xl shadow p-6 max-w-sm mx-auto mt-10 flex flex-col items-center gap-4 text-center md:flex-row md:text-left"
+      >
+        <img
+          src="img/bald_eagle.jpeg"
+          alt="Águila calva"
+          class="size-20 rounded-full object-cover shrink-0"
+        />
+        <div class="flex flex-col gap-1 w-full md:flex-1">
+          <h1 class="text-xl font-semibold text-marca">David Román López</h1>
+          <p class="text-sm text-gray-700 dark:text-gray-300">
+            macOS 27.3 Safari
+          </p>
+          <p class="text-gray-600 dark:text-gray-400">
+            Estudiante de DAW en Murcia
+          </p>
+          <button
+            type="button"
+            class="w-full mt-2 rounded-full bg-marca hover:border-marca-oscura px-5 py-2 font-semibold text-white transition-colors md:w-auto md:self-end"
+          >
+            Contactar
+          </button>
+        </div>
+      </article>
+    </main>
+    <script>
+      const tema = document.getElementById("tema");
+      tema.checked = document.documentElement.classList.contains("dark");
+      tema.addEventListener("change", () => {
+        document.documentElement.classList.toggle("dark", tema.checked);
+        localStorage.tema = tema.checked ? "oscuro" : "claro";
+      });
+    </script>
   </body>
 </html>

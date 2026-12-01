@@ -1,1 +1,9 @@
 @import "tailwindcss";
+@theme {
+  --color-marca: #ff5722;
+  --color-marca-oscura: #e64a19;
+  --color-acento: #6c5ce7;
+}
+
+/* dark: depende de la clase .dark en <html>, que pone el interruptor */
+@custom-variant dark (&:where(.dark, .dark *));
