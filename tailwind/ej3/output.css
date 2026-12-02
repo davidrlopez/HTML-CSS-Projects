@@ -8,12 +8,16 @@
       "Segoe UI Symbol", "Noto Color Emoji";
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
       "Courier New", monospace;
+    --color-red-500: oklch(63.7% 0.237 25.331);
+    --color-yellow-300: oklch(90.5% 0.182 98.111);
+    --color-sky-400: oklch(74.6% 0.16 232.661);
     --color-blue-500: oklch(62.3% 0.214 259.815);
     --color-blue-600: oklch(54.6% 0.245 262.881);
     --color-slate-100: oklch(96.8% 0.007 247.896);
     --color-slate-200: oklch(92.9% 0.013 255.508);
     --color-slate-500: oklch(55.4% 0.046 257.417);
     --color-slate-700: oklch(37.2% 0.044 257.287);
+    --color-slate-900: oklch(20.8% 0.042 265.755);
     --color-slate-950: oklch(12.9% 0.042 264.695);
     --color-gray-300: oklch(87.2% 0.01 258.338);
     --color-gray-400: oklch(70.7% 0.022 261.325);
@@ -22,10 +26,12 @@
     --color-white: #fff;
     --spacing: 0.25rem;
     --container-sm: 24rem;
+    --text-xs: 0.75rem;
     --text-sm: 0.875rem;
     --text-sm--line-height: calc(1.25 / 0.875);
     --text-xl: 1.25rem;
     --text-xl--line-height: calc(1.75 / 1.25);
+    --text-3xl: 1.875rem;
     --font-weight-medium: 500;
     --font-weight-semibold: 600;
     --radius-xl: 0.75rem;
@@ -445,6 +451,32 @@
   }
   .dark\:text-slate-200:where(.dark, .dark *) {
     color: var(--color-slate-200);
+  }
+}
+@layer base {
+  h1 {
+    font-size: var(--text-3xl);
+    font-weight: 800;
+    color: var(--color-slate-900);
+    margin-bottom: 1rem;
+  }
+  h2 {
+    font-size: var(--text-xl);
+    font-weight: 400;
+    color: var(--color-sky-400);
+  }
+  p {
+    font-size: var(--text-xs);
+    font-weight: 200;
+    color: var(--color-red-500);
+  }
+  a {
+    color: var(--color-acento);
+    font-weight: 600;
+    text-decoration: underline;
+  }
+  code {
+    color: var(--color-yellow-300);
   }
 }
 @property --tw-border-style {
